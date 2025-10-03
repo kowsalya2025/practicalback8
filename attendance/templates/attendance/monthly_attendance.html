@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Monthly Attendance</h2>
+<table class="table">
+  <tr>
+    <th>Student</th>
+    <th>Total Days</th>
+    <th>Present</th>
+    <th>Percentage</th>
+  </tr>
+  {% for rec in records %}
+  <tr>
+    <td>{{ rec.student.name }}</td>
+    <td>{{ rec.total_days }}</td>
+    <td>{{ rec.present }}</td>
+    <td>{{ rec.percent }}%</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

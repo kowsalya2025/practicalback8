@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Marks</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label>Student</label>
+    <select name="student" class="form-select">
+      {% for student in students %}
+        <option value="{{ student.id }}">{{ student.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Exam</label>
+    <select name="exam" class="form-select">
+      {% for exam in exams %}
+        <option value="{{ exam.id }}">{{ exam.name }} - {{ exam.course.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Marks Obtained</label>
+    <input type="number" name="marks_obtained" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Max Marks</label>
+    <input type="number" name="max_marks" class="form-control" value="100" required>
+  </div>
+  <button class="btn btn-primary">Submit</button>
+</form>
+{% endblock %}
+
